@@ -64,7 +64,7 @@ class VideoProcessor:
             if results.pose_landmarks:
                 joints = []
                 for i, landmark in enumerate(results.pose_landmarks.landmark):
-                    joint_name = self.joint_names[i].name
+                    joint_name = self.joint_names[i].name.lower()
                     joints.append(Joint(
                         name=joint_name,
                         x=landmark.x,

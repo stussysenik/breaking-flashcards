@@ -53,6 +53,7 @@ def main():
         frame_data=frame_data
     )
     output_generator.generate_combined_video()
+    output_generator.generate_pose_json()
 
     logger.info("======================================================")
     logger.info("              MVP Processing Complete                 ")

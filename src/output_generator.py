@@ -1,6 +1,7 @@
 # src/output_generator.py
 import cv2
 import os
+import json
 import numpy as np
 import subprocess
 import shutil
@@ -13,6 +14,21 @@ from mediapipe.framework.formats import landmark_pb2
 logger = get_logger(__name__)
 mp_drawing = mp.solutions.drawing_utils
 mp_pose = mp.solutions.pose
+
+# Mapping from our Joint names to MediaPipe landmark IDs
+# This is crucial for the JSON output.
+# You can find the official mapping here: https://google.github.io/mediapipe/solutions/pose.html
+LANDMARK_MAP = {
+    "nose": 0, "left_eye_inner": 1, "left_eye": 2, "left_eye_outer": 3,
+    "right_eye_inner": 4, "right_eye": 5, "right_eye_outer": 6,
+    "left_ear": 7, "right_ear": 8, "mouth_left": 9, "mouth_right": 10,
+    "left_shoulder": 11, "right_shoulder": 12, "left_elbow": 13, "right_elbow": 14,
+    "left_wrist": 15, "right_wrist": 16, "left_pinky": 17, "right_pinky": 18,
+    "left_index": 19, "right_index": 20, "left_thumb": 21, "right_thumb": 22,
+    "left_hip": 23, "right_hip": 24, "left_knee": 25, "right_knee": 26,
+    "left_ankle": 27, "right_ankle": 28, "left_heel": 29, "right_heel": 30,
+    "left_foot_index": 31, "right_foot_index": 32
+}
 
 class OutputGenerator:
     """
@@ -35,6 +51,49 @@ class OutputGenerator:
         self.output_dir = output_dir
         if not os.path.exists(self.output_dir):
             os.makedirs(self.output_dir)
+
+    def generate_pose_json(self, output_filename: str = "pose.json"):
+        """
+        Generates a JSON file containing the pose data for all frames,
+        conforming to the structure specified in PRD-2.
+
+        Args:
+            output_filename: The name of the output JSON file.
+        """
+        logger.info(f"Generating pose data JSON file: {output_filename}")
+
+        output_data = []
+        for frame in self.frame_data:
+            if frame.pose:
+                landmarks_data = []
+                for joint in frame.pose.joints:
+                    landmark_id = LANDMARK_MAP.get(joint.name)
+                    if landmark_id is None:
+                        logger.warning(f"Could not find landmark ID for joint: {joint.name}")
+                        continue
+
+                    landmarks_data.append({
+                        "id": landmark_id,
+                        "x": joint.x,
+                        "y": joint.y,
+                        "z": joint.z,
+                        "visibility": joint.visibility
+                    })
+
+                output_data.append({
+                    "frame_id": frame.frame_number,
+                    "timestamp": frame.timestamp_ms / 1000.0,  # Convert ms to seconds
+                    "landmarks": landmarks_data
+                })
+
+        output_path = os.path.join(self.output_dir, output_filename)
+        try:
+            with open(output_path, 'w') as f:
+                json.dump(output_data, f, indent=2)
+            logger.info(f"Successfully saved pose data to {output_path}")
+        except IOError as e:
+            logger.error(f"Failed to write JSON file to {output_path}: {e}")
+
 
     def generate_video_clips(self, white_background: bool = False, output_override_dir: str = None) -> List[str]:
         """
