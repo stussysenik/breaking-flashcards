@@ -1,33 +1,19 @@
-# Breaking Flashcards a.k.a isolated motion dummy 3D figure playback
+<div align="center">
 
-It all started with the idea of developing something like "breaking flashcards". But right now I'm at a stage when I think 3D figure motion playback make more sense.
+# Breaking Flashcards
 
-Core ideas:
-1. This tool should just be a video-based editor + FSSR technology + knowledge graph.
+it all started with the idea of having breaking flashcards to review. dynamic flashcards. isolated motion view. 3D figure playback.
 
-codename: BREAKING FSSR FLASHCARD
-- insert video -> video sequence -> user generated crops (e.g. move1, move2) -> card created
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Active-green?style=flat-square)
 
-# Card created
-- give it a name (the knowledge graph is created)
-note: steal the graph view of obsidian
+</div>
 
-Summary: a swift UI change between the separation of static 2D individual card view + 3D video playback?
+---
 
-Note: Yeah, this would crazy as a package, GPU intensive type shit
+## Quick Start
 
-2. Develop the 3D figure playback
-3. Isolated breaking move trainer e.g. halo trainer, headspin trainer
-
-## Current MVP Status
-
-**What it does**: Processes breaking videos to isolate individual moves using Center of Mass velocity analysis. Generates skeleton-only visualizations with white background.
-
-**Usage**:
 ```bash
-python main.py "path/to/video.mp4" <dancer_height_in_meters>
+git clone https://github.com/stussysenik/breaking-flashcards.git
+cd breaking-flashcards
 ```
-
-**Output**: `output/combined_moves.mp4` - single video with all moves as skeleton overlays
-
-**Dependencies**: `pip install -r requirements.txt`
