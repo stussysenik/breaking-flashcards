@@ -17,3 +17,8 @@ it all started with the idea of having breaking flashcards to review. dynamic fl
 git clone https://github.com/stussysenik/breaking-flashcards.git
 cd breaking-flashcards
 ```
+
+## Documentation & Proof
+- Project narrative: [docs/PROJECT_NARRATIVE.md](docs/PROJECT_NARRATIVE.md)
+- CI guard: [.github/workflows/documentation-proof.yml](.github/workflows/documentation-proof.yml)
+- This project documentation emphasizes user journey, design methodology, progress, tech stack, key concepts, and implementation evidence.
